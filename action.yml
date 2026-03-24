@@ -14,21 +14,16 @@ inputs:
     description: "Defines the install source. Must be 'npm' or 'git'. Defaults to 'npm'."
     required: false
     default: "npm"
-  setup-node:
-    description: "Whether to install Node.js directly within this action. Otherwise, Node.js must be installed before running this action."
-    required: false
-    default: "true"
   node-version:
-    description: "Defines which Node version to install. Recommended version is >=20."
+    description: "Defines which Node.js version to install. Recommended version is >=22."
     required: false
-    default: "20"
+    default: "22"
 
 runs:
   using: "composite"
   steps:
     - name: Setup Node.js
-      if: inputs.setup-node == 'true'
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v6
       with:
         node-version: ${{ inputs.node-version }}
 
@@ -42,7 +37,7 @@ runs:
 
         # Ensure npm is available (either preinstalled or via setup-node)
         command -v npm >/dev/null 2>&1 || {
-          echo "::error::npm not found. Set 'setup-node: true' or install Node/npm before this step in run."
+          echo "::error::npm not found. Please ensure Node.js is installed and available in PATH."
           exit 1
         }
 
