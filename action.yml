@@ -37,7 +37,7 @@ runs:
 
         # Ensure npm is available (either preinstalled or via setup-node)
         command -v npm >/dev/null 2>&1 || {
-          echo "::error::npm not found. Set 'setup-node: true' or install Node/npm before this step in run."
+          echo "::error::npm not found. Please ensure Node.js is installed and available in PATH."
           exit 1
         }
 
