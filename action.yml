@@ -14,10 +14,6 @@ inputs:
     description: "Defines the install source. Must be 'npm' or 'git'. Defaults to 'npm'."
     required: false
     default: "npm"
-  setup-node:
-    description: "Whether to install Node.js directly within this action. Otherwise, Node.js must be installed before running this action."
-    required: false
-    default: "true"
   node-version:
     description: "Defines which Node version to install. Recommended version is >=20."
     required: false
@@ -27,7 +23,6 @@ runs:
   using: "composite"
   steps:
     - name: Setup Node.js
-      if: inputs.setup-node == 'true'
       uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
