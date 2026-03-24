@@ -15,9 +15,9 @@ inputs:
     required: false
     default: "npm"
   node-version:
-    description: "Defines which Node version to install. Recommended version is >=20."
+    description: "Defines which Node.js version to install. Recommended version is >=22."
     required: false
-    default: "20"
+    default: "22"
 
 runs:
   using: "composite"
