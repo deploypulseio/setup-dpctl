@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" width="80" alt="DeployPulse" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" width="300" alt="DeployPulse" />
+  </picture>
 </p>
 
 # setup-dpctl
